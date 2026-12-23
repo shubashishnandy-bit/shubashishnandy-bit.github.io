@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MMR Ratio Planner (Demo)</title>
+<style>body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#f3f6f5;color:#132f30}header{background:#0f3d3e;color:#fff;padding:1rem}h1{margin:0;font-size:1.4rem}main{max-width:64rem;margin:auto;padding:1rem}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.75rem}.k div{background:#fff;padding:.8rem;border-radius:.6rem;border-top:4px solid #e9a23b}.k b{display:block;font-size:1.7rem}
+.t{overflow-x:auto;background:#fff;border-radius:.6rem;margin:1rem 0}table{border-collapse:collapse;width:100%;min-width:42rem}th,td{padding:.45rem;border-bottom:1px solid #d7e2e0;text-align:left}input{width:100%;box-sizing:border-box;padding:.35rem;font:inherit}
+button{font:inherit;padding:.45rem .9rem;border:0;border-radius:.4rem;background:#e9a23b;cursor:pointer}.over{color:#b3261e;font-weight:700}.ok{color:#0f6b4f;font-weight:700}</style></head><body>
+<header><h1>MMR Ratio Planner</h1>Man-to-machine ratio demo with sample data</header><main>
+<div class="k"><div>Target manpower<b id="t"></b></div><div>Actual manpower<b id="m"></b></div><div>Excess or less<b id="g"></b></div><div>Actual MMR<b id="a"></b></div></div>
+<div class="t"><table><thead><tr><th>Factory</th><th>Number of machines</th><th>Target MMR</th><th>Target manpower</th><th>Actual manpower</th><th>Excess or less</th><th>Actual MMR</th></tr></thead><tbody id="b"></tbody></table></div>
+<p>Target manpower = number of machines × target MMR. Excess or less = actual manpower − target manpower. Figures are sample data and changes are not saved.</p></main>
+<script>
+var rows=[['Factory-1',500,2,1040],['Factory-2',650,2,1265],['Factory-3',420,2,840],['Factory-4',580,2,1195]],$=function(i){return document.getElementById(i)};
+function gap(g){return g>0?'Excess '+g:g<0?'Less '+(-g):'On target'}
+function calc(){var T=0,M=0,C=0;rows.forEach(function(r,i){var c=+r[1],t=Math.round(c*r[2]),m=+r[3],x=$('b').rows[i].cells;C+=c;T+=t;M+=m;x[3].textContent=t;x[5].textContent=gap(m-t);x[5].className=m>t?'over':'ok';x[6].textContent=c>0?(m/c).toFixed(2):'-'});$('t').textContent=T;$('m').textContent=M;$('g').textContent=gap(M-T);$('a').textContent=C?(M/C).toFixed(2):'-'}
+rows.forEach(function(r){var t=$('b').insertRow();for(var j=0;j<7;j++)t.insertCell();t.cells[0].textContent=r[0];[[1,1,'Number of machines'],[2,2,'Target MMR'],[4,3,'Actual manpower']].forEach(function(f){var x=document.createElement('input');x.type='number';x.min=0;x.step=f[1]==2?0.05:1;x.value=r[f[1]];x.setAttribute('aria-label',r[0]+' '+f[2]);x.oninput=function(){r[f[1]]=x.value;calc()};t.cells[f[0]].appendChild(x)})});calc();
+</script></body></html>
